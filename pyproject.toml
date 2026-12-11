@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "po2so"
+version = "0.1.0"
+description = "PO de clientes en PDF -> Excel de Sales Orders para SaasAnt (QuickBooks Desktop)"
+requires-python = ">=3.12"
+dependencies = ["anthropic>=0.40", "pydantic>=2.6", "openpyxl>=3.1", "typer>=0.12"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+po2so = "po2so.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["live: llama a la API de Anthropic (requiere ANTHROPIC_API_KEY)"]

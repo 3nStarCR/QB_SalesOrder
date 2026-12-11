@@ -1,0 +1,352 @@
+{
+  "po_number": "4508431160",
+  "customer_name": "INGRAM MICRO S.A.C.",
+  "po_date": "2026-12-10",
+  "terms": "within 45 days Due net",
+  "ship_to": [
+    "INGRAM MICRO SAC.",
+    "3131,3131 AV. ARGENTINA INT. 101",
+    "INT 101",
+    "Lima,PE"
+  ],
+  "bill_to": [
+    "INGRAM MICRO S.A.C.",
+    "JR. CARPACCIO Nº 250, OF 601-602-616",
+    "SAN BORJA, 15036 - PERU"
+  ],
+  "currency": "USD",
+  "lines": [
+    {
+      "line_no": 10,
+      "customer_item": "5256729",
+      "supplier_item": "SC050",
+      "description": "Laser Handheld Barcode 1D Scanner with",
+      "qty": "400",
+      "unit_price": "16.00",
+      "amount": "6400.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 20,
+      "customer_item": "5197907",
+      "supplier_item": "SC100",
+      "description": "LaserBarcode 1D Scanner, Autosense, Base",
+      "qty": "40",
+      "unit_price": "21.00",
+      "amount": "840.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 30,
+      "customer_item": "6749263",
+      "supplier_item": "SCI150",
+      "description": "Imager Handheld Barcode 1D Scanner, Aut",
+      "qty": "20",
+      "unit_price": "24.00",
+      "amount": "480.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 40,
+      "customer_item": "5197908",
+      "supplier_item": "SC310BT",
+      "description": "Wireless Barcode 2D Scanner BTradio",
+      "qty": "40",
+      "unit_price": "38.00",
+      "amount": "1520.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 50,
+      "customer_item": "5197909",
+      "supplier_item": "SC410",
+      "description": "Handheld Barcode Scanner 2D Autosense",
+      "qty": "20",
+      "unit_price": "54.00",
+      "amount": "1080.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 60,
+      "customer_item": "6749265",
+      "supplier_item": "SC415",
+      "description": "Handheld Barcode Scanner 2D Autosense wi",
+      "qty": "20",
+      "unit_price": "26.00",
+      "amount": "520.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 70,
+      "customer_item": "6592135",
+      "supplier_item": "SC415BT",
+      "description": "Wireless 2.4GHz. BT/Radio Handheld Barco",
+      "qty": "60",
+      "unit_price": "45.00",
+      "amount": "2700.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 80,
+      "customer_item": "6749268",
+      "supplier_item": "SC506",
+      "description": "Omni-directional 2D barcode scanner - 12",
+      "qty": "20",
+      "unit_price": "75.00",
+      "amount": "1500.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 90,
+      "customer_item": "6939311",
+      "supplier_item": "SC540",
+      "description": "Omni-directional 2D barcode scanner - 64",
+      "qty": "20",
+      "unit_price": "65.00",
+      "amount": "1300.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 100,
+      "customer_item": "6789686",
+      "supplier_item": "PC086WV-8-500",
+      "description": "Mini PC i5 10th Gen 8GB+500GB NO OS",
+      "qty": "30",
+      "unit_price": "520.00",
+      "amount": "15600.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 110,
+      "customer_item": "6939310",
+      "supplier_item": "PC087WV-8-500W11",
+      "description": "Intel Core i5 10th 8GB + 00GB SSD HDMI,",
+      "qty": "10",
+      "unit_price": "656.00",
+      "amount": "6560.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 120,
+      "customer_item": "6805695",
+      "supplier_item": "P415-50W-8240W11",
+      "description": "Computer all in one",
+      "qty": "24",
+      "unit_price": "966.00",
+      "amount": "23184.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 130,
+      "customer_item": "6937162",
+      "supplier_item": "P4-M10",
+      "description": "10.1\" LCD Customer Display 1024x768 for",
+      "qty": "12",
+      "unit_price": "125.00",
+      "amount": "1500.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 140,
+      "customer_item": "6749267",
+      "supplier_item": "P715-30W-8240W11",
+      "description": "AIO i3 12th Gen, 8GB RAM, 240GB SSD, Cap",
+      "qty": "24",
+      "unit_price": "896.00",
+      "amount": "21504.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 150,
+      "customer_item": "6783327",
+      "supplier_item": "P715-50W-8240W11",
+      "description": "AIO P7- i5 12th 8GB 240GB WiFi BT W11",
+      "qty": "12",
+      "unit_price": "1086.00",
+      "amount": "13032.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 160,
+      "customer_item": "6817867",
+      "supplier_item": "P7-M10",
+      "description": "9.7\" LCD Customer Display 1024x768",
+      "qty": "24",
+      "unit_price": "135.00",
+      "amount": "3240.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 170,
+      "customer_item": "6923231",
+      "supplier_item": "P7-M11",
+      "description": "11.6\" LCD Customer Display 1920x1080 for",
+      "qty": "4",
+      "unit_price": "135.00",
+      "amount": "540.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 180,
+      "customer_item": "6939314",
+      "supplier_item": "KDS22-10W-8240W11",
+      "description": "Intel N97, 8GB RAM, 240GB SSD, WiFi/BT,",
+      "qty": "2",
+      "unit_price": "899.00",
+      "amount": "1798.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 190,
+      "customer_item": "6818207",
+      "supplier_item": "KDS22-PTBRACKET",
+      "description": "Payment terminal bracket",
+      "qty": "2",
+      "unit_price": "18.00",
+      "amount": "36.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 200,
+      "customer_item": "6939396",
+      "supplier_item": "K724-10W-8240-PSW11",
+      "description": "23.8\", N97, 8GB, 240GB SSD, 80mm Printer",
+      "qty": "2",
+      "unit_price": "1249.00",
+      "amount": "2498.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 210,
+      "customer_item": "6939399",
+      "supplier_item": "K7-FLOORSTANDC+B",
+      "description": "K7 Floor Stand - Column + Base",
+      "qty": "2",
+      "unit_price": "215.00",
+      "amount": "430.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 220,
+      "customer_item": "6939395",
+      "supplier_item": "K7-WALLMOUNT",
+      "description": "K7 Wall Mount",
+      "qty": "2",
+      "unit_price": "65.00",
+      "amount": "130.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 230,
+      "customer_item": "6821777",
+      "supplier_item": "K11-A14-432",
+      "description": "Android 14, 4GB RAM,",
+      "qty": "2",
+      "unit_price": "420.00",
+      "amount": "840.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 240,
+      "customer_item": "6749262",
+      "supplier_item": "TCM010VH",
+      "description": "Touch Screen Monitors 15\" 10 Points Capa",
+      "qty": "20",
+      "unit_price": "205.00",
+      "amount": "4100.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 250,
+      "customer_item": "6144924",
+      "supplier_item": "RPT004",
+      "description": "Impresora Termica 80mm 230mms USB/Ether",
+      "qty": "480",
+      "unit_price": "48.00",
+      "amount": "23040.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 260,
+      "customer_item": "5197905",
+      "supplier_item": "RPT006S",
+      "description": "Thermal Printer 80mm USB RED Serial 260",
+      "qty": "24",
+      "unit_price": "57.00",
+      "amount": "1368.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 270,
+      "customer_item": "6749264",
+      "supplier_item": "RPT006B",
+      "description": "Thermal Receipt Printer 80mm 260mm/s 3 I",
+      "qty": "12",
+      "unit_price": "85.00",
+      "amount": "1020.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 280,
+      "customer_item": "5500683",
+      "supplier_item": "LTT214",
+      "description": "Impresora Para Etiquetas Termica USB RED",
+      "qty": "12",
+      "unit_price": "105.00",
+      "amount": "1260.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 290,
+      "customer_item": "5546106",
+      "supplier_item": "W05BK11074",
+      "description": "Cartucho para Impresora Termica 110 x 74",
+      "qty": "1",
+      "unit_price": "68.00",
+      "amount": "68.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 300,
+      "customer_item": "6227818",
+      "supplier_item": "LTT334",
+      "description": "4 Direct Thermal/Thermal Transfer Labe",
+      "qty": "12",
+      "unit_price": "115.00",
+      "amount": "1380.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 310,
+      "customer_item": "5500751",
+      "supplier_item": "W10BK110300",
+      "description": "Cartucho para Impresora Termica 110 x 30",
+      "qty": "2",
+      "unit_price": "58.00",
+      "amount": "116.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 320,
+      "customer_item": "6498608",
+      "supplier_item": "LTT644",
+      "description": "Printer 4 Industrial Direct/Thermal Tran",
+      "qty": "2",
+      "unit_price": "425.00",
+      "amount": "850.00",
+      "required_date": "2027-02-03"
+    },
+    {
+      "line_no": 330,
+      "customer_item": "5500745",
+      "supplier_item": "PPT305BT",
+      "description": "Impresora termica 3 Bluetooth Portatil",
+      "qty": "40",
+      "unit_price": "75.00",
+      "amount": "3000.00",
+      "required_date": "2027-02-03"
+    }
+  ],
+  "total": "143434.00",
+  "notes": null
+}

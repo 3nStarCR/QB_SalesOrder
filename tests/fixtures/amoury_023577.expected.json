@@ -1,0 +1,34 @@
+{
+  "po_number": "023577",
+  "customer_name": "The Amoury Company, Ltd.",
+  "po_date": "2026-12-09",
+  "terms": "Net 30",
+  "ship_to": [
+    "MRA MLB THE AMOURY COMPANY LTD.",
+    "C/O LASER INTERNATIONAL FREIGHT TRANSPORT",
+    "9601 NW 112 AVENUE",
+    "MEDLEY, 33178",
+    "USA"
+  ],
+  "bill_to": [
+    "The Amoury Company, Ltd.",
+    "P.O. Box N-8315",
+    "Palmdale Avenue & Tedder Street",
+    "Nassau, Bahamas"
+  ],
+  "currency": "USD",
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_item": "AD-POSCD350",
+      "supplier_item": "POSCD350",
+      "description": "3NSTAR CASH DRAWER ELECTRONIC REMOVAL TRAY",
+      "qty": "20",
+      "unit_price": "34.00",
+      "amount": "680.00",
+      "required_date": null
+    }
+  ],
+  "total": "680.00",
+  "notes": null
+}
