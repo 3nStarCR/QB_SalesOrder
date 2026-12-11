@@ -25,6 +25,7 @@ El Excel trae dos hojas:
 - **Importar SaasAnt**: una fila por línea de PO, solo de los PO sin errores. `Order No` = número del PO
   (si pasa de 11 caracteres, límite de QB, queda vacío y QB lo numera; el PO siempre va en `PO No`).
   `Inventory Site` va vacía en este MVP (Fase 3).
+  `Terms` va vacía: QB usa los términos ya configurados en cada cliente.
 - **Revisión**: una fila por PO (o por PDF que no se pudo leer) con estado `OK` / `REVISAR` y las alertas.
 
 Código de salida: 0 si al menos un PO quedó listo, 1 si ninguno. Los PO importables se anotan en
@@ -57,5 +58,4 @@ pytest -m live              # extracción real de los 3 PO de prueba; requiere c
 ## Pendiente
 
 - Validar las columnas contra una plantilla real de SaasAnt (son provisionales).
-- `Terms` se copia tal cual del PO; QB puede necesitar el nombre exacto del término (ej. `Net 45`).
 - Fase 3: inventario por sitio (FTZ / Onsite) y back orders. Fase 5: creación directa vía Web Connector.

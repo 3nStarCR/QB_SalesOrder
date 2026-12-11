@@ -114,3 +114,10 @@ def test_long_po_number_leaves_order_no_blank_with_warning(data_dir, tmp_path):
     assert ws.cell(row=2, column=4).value == "PO-2026-0001234"
     row = next(wb["Revisión"].iter_rows(min_row=2, values_only=True))
     assert row[5] == "OK" and "ORDER_NO_LENGTH" in row[6]
+
+
+def test_terms_left_blank_for_qb_customer_default(data_dir, tmp_path):
+    wb = _write(tmp_path, _orders(data_dir, "ingram_4508431160", "amoury_023577"))
+    ws = wb["Importar SaasAnt"]
+    col = HEADERS.index("Terms") + 1
+    assert all(ws.cell(row=r, column=col).value is None for r in range(2, ws.max_row + 1))

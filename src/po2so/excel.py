@@ -101,7 +101,7 @@ def write_workbook(
         for ml in order.lines:
             ln = ml.source
             imp.append(
-                [order_no, order.qb_customer, po.po_date, po.po_number, ship_date, po.terms,
+                [order_no, order.qb_customer, po.po_date, po.po_number, ship_date, None,
                  *ship, ml.qb_item, ln.description, ln.qty, ln.unit_price, ln.amount, None, ml.memo]
             )
 
