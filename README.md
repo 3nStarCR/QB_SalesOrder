@@ -14,6 +14,8 @@ pip install -e ".[dev]"
 
 Credenciales de Anthropic: `ant auth login` (o definir la variable `ANTHROPIC_API_KEY`).
 
+Guía paso a paso para Windows: [docs/COMO_PROBAR.md](docs/COMO_PROBAR.md).
+
 ## Uso
 
 ```bash
