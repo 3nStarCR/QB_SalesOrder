@@ -7,6 +7,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
 
+import anthropic
 from pydantic import ValidationError
 
 from po2so.models import PurchaseOrder
@@ -129,7 +130,15 @@ def extract_po(pdf_path: Path, client: Any, model: str = DEFAULT_MODEL) -> Purch
     if len(raw) > MAX_PDF_BYTES:
         raise ExtractionError(pdf_path, "el PDF supera 30 MB")
 
-    response = client.messages.create(
+    try:
+        response = _call(client, model, raw)
+    except anthropic.APIError as e:
+        raise ExtractionError(pdf_path, f"error de la API de Anthropic: {e}") from e
+    return _parse_response(pdf_path, response)
+
+
+def _call(client: Any, model: str, raw: bytes) -> Any:
+    return client.messages.create(
         model=model,
         max_tokens=16000,
         messages=[
@@ -150,6 +159,9 @@ def extract_po(pdf_path: Path, client: Any, model: str = DEFAULT_MODEL) -> Purch
         ],
         output_config={"format": {"type": "json_schema", "schema": SCHEMA}},
     )
+
+
+def _parse_response(pdf_path: Path, response: Any) -> PurchaseOrder:
     if response.stop_reason == "refusal":
         raise ExtractionError(pdf_path, "el modelo rechazó procesar el documento")
     if response.stop_reason == "max_tokens":

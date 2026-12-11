@@ -149,3 +149,15 @@ def test_nexsys_skips_blank_rows(real_client):
 def test_amounts_normalized(real_client):
     po = extract_po(FIXTURES / "nexsys_PC-00084510.pdf", real_client)
     assert po.lines[0].unit_price == Decimal("72.00")
+
+
+def test_api_error_wrapped():
+    import anthropic
+    import httpx2 as httpx
+
+    class Boom:
+        def create(self, **kw):
+            raise anthropic.APIConnectionError(request=httpx.Request("POST", "https://x"))
+
+    with pytest.raises(ExtractionError, match="API"):
+        extract_po(FIXTURES / "amoury_023577.pdf", SimpleNamespace(messages=Boom()))
