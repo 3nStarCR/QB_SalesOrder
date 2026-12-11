@@ -1,6 +1,7 @@
 """Chequeos de consistencia del PO y control de duplicados."""
 
 import csv
+import re
 from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
@@ -10,14 +11,15 @@ from po2so.models import Issue
 
 TOLERANCE = Decimal("0.01")
 LOG_FIELDS = ["qb_customer", "po_number", "processed_at"]
+USD_NAMES = {"USD", "US$", "$", "USDOLLAR", "USDOLLARS"}
 
 
 def _customer_key(order: MappedOrder) -> str:
     return norm_name(order.qb_customer or order.po.customer_name)
 
 
-def _already_processed(order: MappedOrder, log: Path) -> str | None:
-    if not log.exists():
+def _already_processed(order: MappedOrder, log: Path | None) -> str | None:
+    if log is None or not log.exists():
         return None
     key = (_customer_key(order), order.po.po_number.strip())
     with log.open(newline="", encoding="utf-8") as f:
@@ -27,9 +29,14 @@ def _already_processed(order: MappedOrder, log: Path) -> str | None:
     return None
 
 
-def validate(order: MappedOrder, processed_log: Path) -> list[Issue]:
+def validate(order: MappedOrder, processed_log: Path | None) -> list[Issue]:
+    """processed_log=None omite el control de duplicados contra corridas anteriores."""
     po = order.po
     issues: list[Issue] = []
+    if re.sub(r"[^A-Z$]", "", (po.currency or "").upper()) not in USD_NAMES:
+        issues.append(
+            Issue(level="error", code="CURRENCY", message=f"Moneda '{po.currency}' distinta de USD")
+        )
     if not po.lines:
         issues.append(Issue(level="error", code="NO_LINES", message="El PO no tiene líneas"))
     for ln in po.lines:

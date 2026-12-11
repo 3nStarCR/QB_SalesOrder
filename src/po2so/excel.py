@@ -24,6 +24,7 @@ REVIEW_HEADERS = ["PO", "Cliente", "Líneas", "Total PO", "Suma líneas", "Estad
 DATE_FMT = "mm/dd/yyyy"
 MONEY_FMT = "#,##0.00"
 QTY_FMT = "#,##0.####"
+QB_REF_MAX = 11  # largo máximo del RefNumber de un Sales Order en QB Desktop
 
 
 def ship_to_columns(lines: list[str]) -> list[str | None]:
@@ -77,6 +78,16 @@ def write_workbook(
         po = order.po
         all_issues = [*order.issues, *issues]
         ok = is_importable(order, issues)
+        order_no: str | None = po.po_number.strip()
+        if len(order_no) > QB_REF_MAX:
+            order_no = None
+            all_issues.append(
+                Issue(
+                    level="warning",
+                    code="ORDER_NO_LENGTH",
+                    message=f"PO {po.po_number} supera {QB_REF_MAX} caracteres: Order No vacío (QB numera)",
+                )
+            )
         lines_sum = sum((ln.amount for ln in po.lines), Decimal("0"))
         rev.append(
             [po.po_number, order.qb_customer or po.customer_name, len(po.lines), po.total, lines_sum,
@@ -90,7 +101,7 @@ def write_workbook(
         for ml in order.lines:
             ln = ml.source
             imp.append(
-                [f"SO-{po.po_number}", order.qb_customer, po.po_date, po.po_number, ship_date, po.terms,
+                [order_no, order.qb_customer, po.po_date, po.po_number, ship_date, po.terms,
                  *ship, ml.qb_item, ln.description, ln.qty, ln.unit_price, ln.amount, None, ml.memo]
             )
 

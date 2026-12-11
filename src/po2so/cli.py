@@ -36,6 +36,9 @@ def convert(
     data: Annotated[Path, typer.Option("--data", help="Carpeta con customers.csv e item_aliases.csv")] = Path("data"),
     log: Annotated[Path, typer.Option("--log", help="CSV de PO ya procesados")] = Path("data/processed.csv"),
     model: Annotated[str, typer.Option("--model", help="Modelo de Claude")] = DEFAULT_MODEL,
+    reprocess: Annotated[
+        bool, typer.Option("--reprocess", help="No rechazar PO ya anotados en el log (regenerar un Excel)")
+    ] = False,
 ) -> None:
     maps = load_maps(data)
     client = make_client()
@@ -56,7 +59,7 @@ def convert(
             typer.echo(f"ERROR   {pdf.name}: {reason}", err=True)
             continue
         order = map_order(po, maps)
-        issues = validate(order, log)
+        issues = validate(order, None if reprocess else log)
         if _key(order) in seen:
             issues.append(
                 Issue(level="error", code="DUPLICATE_PO", message=f"PO {po.po_number} repetido en este lote")

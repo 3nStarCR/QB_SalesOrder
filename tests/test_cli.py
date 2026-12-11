@@ -100,3 +100,12 @@ def test_unexpected_error_does_not_stop_batch(pdfs, tmp_path, data_dir, monkeypa
     rows = list(openpyxl.load_workbook(out)["Revisión"].iter_rows(min_row=2, values_only=True))
     assert [r[5] for r in rows] == ["OK", "OK", "REVISAR"]
     assert "authentication" in rows[2][6]
+
+
+def test_reprocess_flag_skips_log_check(pdfs, tmp_path, data_dir, fake_extract):
+    _run(pdfs[1:2], tmp_path, data_dir)
+    out, log = tmp_path / "out.xlsx", tmp_path / "log.csv"
+    args = ["convert", str(pdfs[1]), "--out", str(out), "--data", str(data_dir), "--log", str(log), "--reprocess"]
+    res = runner.invoke(cli.app, args)
+    assert res.exit_code == 0, res.output
+    assert openpyxl.load_workbook(out)["Importar SaasAnt"].max_row == 2

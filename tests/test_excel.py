@@ -37,7 +37,7 @@ def test_one_row_per_line(data_dir, tmp_path):
     ws = wb["Importar SaasAnt"]
     assert ws.max_row - 1 == 34
     first = {h: c.value for h, c in zip(HEADERS, ws[2])}
-    assert first["Order No"] == "SO-4508431160"
+    assert first["Order No"] == "4508431160"
     assert first["Customer"] == "INGRAM MICRO S.A.C."
     assert first["Product/Service"] == "SC050"
     assert first["Qty"] == 400 and first["Rate"] == 16 and first["Amount"] == 6400
@@ -95,3 +95,22 @@ def test_ship_to_and_alias(data_dir, tmp_path):
     assert n["Product/Service"] == "EW3P"
     assert Decimal(str(n["Rate"])) == Decimal("72")
     assert n["Ship To City/Country"] == "Doral FL 33126"
+
+
+def test_order_no_fits_qb_limit(data_dir, tmp_path):
+    wb = _write(tmp_path, _orders(data_dir, "ingram_4508431160", "amoury_023577", "nexsys_PC-00084510"))
+    ws = wb["Importar SaasAnt"]
+    nums = {ws.cell(row=r, column=1).value for r in range(2, ws.max_row + 1)}
+    assert nums == {"4508431160", "023577", "PC-00084510"}
+    assert all(len(n) <= 11 for n in nums)
+
+
+def test_long_po_number_leaves_order_no_blank_with_warning(data_dir, tmp_path):
+    [(order, _)] = _orders(data_dir, "amoury_023577")
+    order.po.po_number = "PO-2026-0001234"
+    wb = _write(tmp_path, [(order, [])])
+    ws = wb["Importar SaasAnt"]
+    assert ws.cell(row=2, column=1).value is None
+    assert ws.cell(row=2, column=4).value == "PO-2026-0001234"
+    row = next(wb["Revisión"].iter_rows(min_row=2, values_only=True))
+    assert row[5] == "OK" and "ORDER_NO_LENGTH" in row[6]

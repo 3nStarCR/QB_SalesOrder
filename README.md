@@ -22,12 +22,14 @@ po2so convert PO1.pdf PO2.pdf PO3.pdf --out sales_orders.xlsx --data data --log 
 
 El Excel trae dos hojas:
 
-- **Importar SaasAnt**: una fila por línea de PO, solo de los PO sin errores. `Order No` = `SO-<PO>`.
+- **Importar SaasAnt**: una fila por línea de PO, solo de los PO sin errores. `Order No` = número del PO
+  (si pasa de 11 caracteres, límite de QB, queda vacío y QB lo numera; el PO siempre va en `PO No`).
   `Inventory Site` va vacía en este MVP (Fase 3).
 - **Revisión**: una fila por PO (o por PDF que no se pudo leer) con estado `OK` / `REVISAR` y las alertas.
 
 Código de salida: 0 si al menos un PO quedó listo, 1 si ninguno. Los PO importables se anotan en
 `--log`; si el mismo cliente + PO vuelve a llegar, sale como `DUPLICATE_PO`.
+Para regenerar un Excel (por ejemplo, si falló la importación en SaasAnt) usa `--reprocess`.
 
 ## Tablas de equivalencias (`data/`)
 
@@ -43,7 +45,7 @@ cliente ni un SKU: si falta la equivalencia, el PO va a **Revisión**.
 ## Validaciones
 
 `UNMAPPED_CUSTOMER`, `MISSING_ITEM`, `UNKNOWN_ITEM`, `LINE_AMOUNT` (cant. × precio ≠ monto, tolerancia 0.01),
-`TOTAL_MISMATCH` (suma de líneas ≠ total del PO), `NO_LINES`, `DUPLICATE_PO`.
+`TOTAL_MISMATCH` (suma de líneas ≠ total del PO), `NO_LINES`, `CURRENCY` (distinta de USD), `DUPLICATE_PO`.
 
 ## Tests
 

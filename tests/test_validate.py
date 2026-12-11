@@ -55,3 +55,15 @@ def test_no_lines_flagged(amoury_po, data_dir, tmp_path):
 
 def test_valid_po_ok(amoury_po, data_dir, tmp_path):
     assert validate(_mapped(amoury_po, data_dir), tmp_path / "log.csv") == []
+
+
+def test_non_usd_currency_flagged(amoury_po, data_dir, tmp_path):
+    po = amoury_po.model_copy(update={"currency": "CLP"})
+    issues = validate(_mapped(po, data_dir), tmp_path / "log.csv")
+    assert [(i.level, i.code) for i in issues] == [("error", "CURRENCY")]
+
+
+def test_usd_variants_ok(amoury_po, data_dir, tmp_path):
+    for cur in ("usd", "US$", "US Dollar"):
+        po = amoury_po.model_copy(update={"currency": cur})
+        assert validate(_mapped(po, data_dir), tmp_path / "log.csv") == [], cur
