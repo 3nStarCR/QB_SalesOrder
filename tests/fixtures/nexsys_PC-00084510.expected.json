@@ -1,0 +1,31 @@
+{
+  "po_number": "PC-00084510",
+  "customer_name": "Nexsys de Chile SPA",
+  "po_date": "2026-12-09",
+  "terms": null,
+  "ship_to": [
+    "ADS CARGO INT",
+    "1626 NW 82nd Ave,",
+    "Doral FL 33126"
+  ],
+  "bill_to": [
+    "Nexsys de Chile SPA",
+    "Camino Lo Boza 9590 bodega 47",
+    "Santiago/Chile"
+  ],
+  "currency": "USD",
+  "lines": [
+    {
+      "line_no": 1,
+      "customer_item": null,
+      "supplier_item": "POS-EW3",
+      "description": "Extra garantia 3 años (PTE0211W-8-240W11)",
+      "qty": "2",
+      "unit_price": "72.00",
+      "amount": "144.00",
+      "required_date": null
+    }
+  ],
+  "total": "144.00",
+  "notes": "Reseller: INFOSTORE"
+}

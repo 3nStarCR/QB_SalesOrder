@@ -68,3 +68,11 @@ def data_dir():
     from pathlib import Path
 
     return Path(__file__).resolve().parent.parent / "data"
+
+
+FIXTURES = __import__("pathlib").Path(__file__).resolve().parent / "fixtures"
+FIXTURE_NAMES = ("ingram_4508431160", "amoury_023577", "nexsys_PC-00084510")
+
+
+def load_expected(name: str) -> PurchaseOrder:
+    return PurchaseOrder.model_validate_json((FIXTURES / f"{name}.expected.json").read_text(encoding="utf-8"))
