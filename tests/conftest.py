@@ -37,3 +37,34 @@ def amoury_po() -> PurchaseOrder:
         total=Decimal("680.00"),
         notes=None,
     )
+
+
+def make_po(customer: str, items: list[tuple[str | None, str, str, str]], po_number: str = "X1") -> PurchaseOrder:
+    """items: (customer_item, supplier_item, qty, unit_price)."""
+    lines = [
+        POLine(
+            line_no=(i + 1) * 10,
+            customer_item=ci,
+            supplier_item=si,
+            description=f"desc {si}",
+            qty=Decimal(q),
+            unit_price=Decimal(p),
+            amount=Decimal(q) * Decimal(p),
+        )
+        for i, (ci, si, q, p) in enumerate(items)
+    ]
+    return PurchaseOrder(
+        po_number=po_number,
+        customer_name=customer,
+        po_date=date(2026, 12, 10),
+        ship_to=["FORWARDER", "MIAMI"],
+        lines=lines,
+        total=sum((ln.amount for ln in lines), Decimal("0")),
+    )
+
+
+@pytest.fixture
+def data_dir():
+    from pathlib import Path
+
+    return Path(__file__).resolve().parent.parent / "data"
